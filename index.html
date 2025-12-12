@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เที่ยวเชิงประวัติศาสตร์ไทย - โดย นายทรงศักดิ์ พึ่งอุดม</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2691E;
+            --accent-color: #CD853F;
+            --light-color: #FAF0E6;
+            --dark-color: #2F4F4F;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Sarabun', 'Kanit', sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .active {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Main Content */
+        .province-section {
+            padding: 4rem 0;
+            display: none;
+        }
+        
+        .province-section.active {
+            display: block;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--accent-color);
+        }
+        
+        /* Province Info */
+        .province-header {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .province-img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .province-info h2 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Attractions Grid */
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .attraction-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .attraction-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .attraction-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .attraction-content {
+            padding: 1.5rem;
+        }
+        
+        .attraction-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Services Grid */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-card h3 i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        .service-list {
+            list-style-type: none;
+        }
+        
+        .service-list li {
+            padding: 0.7rem 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .service-list i {
+            color: var(--accent-color);
+            margin-right: 10px;
+            width: 20px;
+            margin-top: 3px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-section h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .contact-info p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .province-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .province-img {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-color);
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem 0;
+                display: none;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0.7rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .attractions-grid, .services-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-landmark"></i>
+                <span>เที่ยวเชิงประวัติศาสตร์ไทย</span>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#" class="nav-link active" data-target="home">หน้าแรก</a></li>
+                    <li><a href="#" class="nav-link" data-target="ratchaburi">จังหวัดราชบุรี</a></li>
+                    <li><a href="#" class="nav-link" data-target="ayutthaya">จังหวัดพระนครศรีอยุธยา</a></li>
+                    <li><a href="#" class="nav-link" data-target="sukhothai">จังหวัดสุโขทัย</a></li>
+                    <li><a href="#" class="nav-link" data-target="chiangmai">จังหวัดเชียงใหม่</a></li>
+                    <li><a href="#" class="nav-link" data-target="phetchaburi">จังหวัดเพชรบุรี</a></li>
+                    <li><a href="#" class="nav-link" data-target="contact">ติดต่อ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>สัมผัสอารยธรรมไทย ผ่านสถานที่ท่องเที่ยวเชิงประวัติศาสตร์</h1>
+            <p>ค้นพบความงดงามของประวัติศาสตร์และวัฒนธรรมไทยผ่าน 5 จังหวัดสำคัญที่เต็มไปด้วยอัตลักษณ์ทางประวัติศาสตร์อันล้ำค่า</p>
+            <p>โดย <strong>นายทรงศักดิ์ พึ่งอุดม</strong></p>
+        </div>
+    </section>
+
+    <!-- Province Sections -->
+    <!-- จังหวัดราชบุรี -->
+    <section class="province-section container" id="ratchaburi">
+        <h1 class="section-title">จังหวัดราชบุรี</h1>
+        
+        <div class="province-header">
+            <img src="https://cms.dmpcdn.com/travel/2021/05/24/c19428b0-bc9a-11eb-8bd8-57df71496d99_original.jpg" alt="ราชบุรี" class="province-img">
+            <div class="province-info">
+                <h2>ราชบุรี เมืองแห่งวัฒนธรรมหลากหลาย</h2>
+                <p>จังหวัดราชบุรีเป็นจังหวัดที่มีความหลากหลายทางวัฒนธรรม ทั้งไทย จีน มอญ และไท-ยวน มีประวัติศาสตร์ยาวนานตั้งแต่สมัยทวารวดี จนถึงสมัยรัตนโกสินทร์</p>
+            </div>
+        </div>
+        
+        <h2 class="section-title" style="font-size: 1.8rem;">สถานที่ท่องเที่ยวเชิงประวัติศาสตร์</h2>
+        <div class="attractions-grid">
+            <div class="attraction-card">
+                <img src="https://img.wongnai.com/p/1920x0/2019/01/08/b14a9f1daf5e4d84845181d6bd5d5cc9.jpg" alt="อุทยานหินเขางู" class="attraction-img">
+                <div class="attraction-content">
+                    <h3>อุทยานหินเขางู</h3>
+                    <p>“เป็นหนึ่งในที่เที่ยวราชบุรีธรรมชาติที่ไม่ได้คาดการณ์ไว้ว่าจะประทับใจขนาดนี้ ภูเขาหินปูนลูกใหญ่เอย หนองน้ำชิล ๆ เอย ลมพัดเอื่อย ๆ เดินเล่นรอบ ๆ ได้ด้วย แถมมีคาเฟ่ที่โลเคชันก็คือหันหน้าเข้าหาตัวภูเขาด้วย มันดีไปหมดทุกสัดส่วนจริง ๆ อยากให้ได้มาลองแวะชมด้วยตาเนื้อของตัวเองเลยครับ ใช้เวลาไม่นาน แนะนำมาช่วงเช้า ๆ หรือบ่ายแก่ ๆ จะดี เพราะเป็นที่เที่ยวราชบุรีที่ถือว่าอากาศร้อนพอสมควร” </p>
+                </div>
+            </div>
+            
+            <div class="attraction-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDBUQi7dcYyCh8P00ayf_ZjMRthf4Po7S6kA&s" alt="ถ้ำเขาบิน" class="attraction-img">
+                <div class="attraction-content">
+                    <h3>ถ้ำเขาบิน</h3>
+                    <p>ถ้ำขนาดใหญ่ที่มีพระพุทธรูปเก่าแก่และภาพเขียนสมัยโบราณ ภายในมีหินงอกหินย้อยสวยงาม ตั้งอยู่ที่อำเภอเมืองราชบุรี จังหวัดราชบุรี</p>
+                </div>
+            </div>
+            
+            <div class="attraction-card">
+                <img src="https://เที่ยวราชบุรี.com/wp-content/uploads/2012/09/dong_18.jpg" alt="วัดมหาธาตุวรวิหาร" class="attraction-img">
+                <div class="attraction-content">
+                    <h3>วัดมหาธาตุวรวิหาร</h3>
+                    <p>วัดเก่าแก่คู่เมืองราชบุรี สร้างสมัยอยุธยาตอนปลาย ภายในมีพระปรางค์ใหญ่และพระพุทธรูปสำคัญ เป็นพระอารามหลวงชั้นตรี ชนิดวรวิหาร</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="services-container">
+            <div class="service-card">
+                <h3><i class="fas fa-utensils"></i> ที่กินใกล้สถานที่ท่องเที่ยว</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ร้านอาหารบ้านไม้</strong> - อาหารไทยพื้นบ้านใกล้อุทยานหินเขางู ราคาประมาณ 100-300 บาทต่อจาน</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ก๋วยเตี๋ยวเรือโบราณราชบุรี</strong> - ก๋วยเตี๋ยวเรือรสชาติเด็ดใกล้ถ้ำเขาบิน เปิดบริการ 08:00-16:00 น.</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3><i class="fas fa-shopping-bag"></i> ที่ช้อปปิ้งใกล้สถานที่ท่องเที่ยว</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ตลาดเก่าราชบุรี</strong> - ของฝากพื้นเมืองเช่น หัวหอมแดง กระเทียม ผลิตภัณฑ์ชุมชน ใกล้วัดมหาธาตุ</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ศูนย์โอทอปราชบุรี</strong> - สินค้าท้องถิ่น งานหัตถกรรม ผ้าไหม ผ้าฝ้าย ใกล้พระปรางค์สามยอด</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3><i class="fas fa-hotel"></i> ที่พักใกล้สถานที่ท่องเที่ยว</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>โรงแรมราชบุรี รอยัล</strong> - ใกล้สถานที่ท่องเที่ยวหลายแห่ง ราคา 1,200-2,500 บาทต่อคืน</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>รีสอร์ทเขาบิน</strong> - บรรยากาศธรรมชาติใกล้ถ้ำเขาบิน ราคา 800-1,500 บาทต่อคืน</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- จังหวัดพระนครศรีอยุธยา -->
+    <section class="province-section container" id="ayutthaya">
+        <h1 class="section-title">จังหวัดพระนครศรีอยุธยา</h1>
+        
+        <div class="province-header">
+            <img src="https://cms.dmpcdn.com/travel/2023/08/22/f2b5b670-40b4-11ee-9ac1-917198ec4d16_webp_original.webp" alt="อยุธยา" class="province-img">
+            <div class="province-info">
+                <h2>กรุงเก่าแห่งประวัติศาสตร์ไทย</h2>
+                <p>เมืองหลวงเก่าของไทยที่มีอายุมากกว่า 400 ปี เป็นมรดกโลกทางวัฒนธรรมจาก UNESCO มีโบราณสถานและวัดเก่าแก่มากมาย</p>
+            </div>
+        </div>
+        
+        <h2 class="section-title" style="font-size: 1.8rem;">สถานที่ท่องเที่ยวเชิงประวัติศาสตร์</h2>
+        <div class="attractions-grid">
+            <div class="attraction-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk_55Xjy_9SSFVu6MjbrzawvZl62nQIKOKAA&s" alt="วัดพระศรีสรรเพชญ์" class="attraction-img">
+                <div class="attraction-content">
+                    <h3>วัดพระศรีสรรเพชญ์</h3>
+                    <p>วัดสำคัญในเขตพระราชวังหลวง สร้างในสมัยสมเด็จพระบรมไตรโลกนาถ เป็นวัดที่ใช้ประกอบพระราชพิธีสำคัญ และเป็นที่ประดิษฐานพระศรีสรรเพชญดาญาณ</p>
+                </div>
+            </div>
+            
+            <div class="attraction-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBa8JDO0Z0xMd93-aQQLgDFot2Vs519dY76Q&s" alt="วัดมหาธาตุ" class="attraction-img">
+                <div class="attraction-content">
+                    <h3>วัดมหาธาตุ</h3>
+                    <p>วัดเก่าแก่คู่กรุงศรีอยุธยา สร้างสมัยพระบรมราชาธิราชที่ 1 ภายในมีเศียรพระพุทธรูปในรากไม้ที่โด่งดัง ตั้งอยู่กลางเกาะเมืองอยุธยา</p>
+                </div>
+            </div>
+            
+            <div class="attraction-card">
+                <img src="https://img.kapook.com/u/2018/Tanapol/travel/february/watchai/w3.jpg" alt="วัดไชยวัฒนาราม" class="attraction-img">
+                <div class="attraction-content">
+                    <h3>วัดไชยวัฒนาราม</h3>
+                    <p>วัดที่สร้างในสมัยพระเจ้าปราสาททอง มีปรางค์ประธานและปรางค์รายที่งดงาม ตั้งอยู่ริมแม่น้ำเจ้าพระยา สร้างเพื่ออุทิศพระราชกุศลแด่พระมารดา</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="services-container">
+            <div class="service-card">
+                <h3><i class="fas fa-utensils"></i> ที่กินใกล้สถานที่ท่องเที่ยว</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ร้านอาหารริมน้ำเจ้าพระยา</strong> - วิวแม่น้ำใกล้วัดไชยวัฒนาราม อาหารไทยและอาหารทะเล</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ก๋วยเตี๋ยวเรืออยุธยา</strong> - ก๋วยเตี๋ยวเรือรสชาติดั้งเดิมใกล้วัดมหาธาตุ ราคา 50-80 บาท</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3><i class="fas fa-shopping-bag"></i> ที่ช้อปปิ้งใกล้สถานที่ท่องเที่ยว</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ตลาดน้ำอโยธยา</strong> - ตลาดน้ำย้อนยุคใกล้วัดพระศรีสรรเพชญ์ ของฝากและอาหารพื้นบ้าน</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ศูนย์ศิลปาชีพอยุธยา</strong> - สินค้าหัตถกรรม งานฝีมือ ใกล้วัดมหาธาตุ</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3><i class="fas fa-hotel"></i> ที่พักใกล้สถานที่ท่องเที่ยว</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>โฮมสเตย์ย่านเก่าอยุธยา</strong> - บรรยากาศโบราณใกล้วัดมหาธาตุ ราคา 500-1,200 บาท</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>โรงแรมอยุธยา รีสอร์ท</strong> - ที่พักสบายใกล้วัดไชยวัฒนาราม ราคา 1,500-3,000 บาท</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- จังหวัดสุโขทัย -->
+    <section class="province-section container" id="sukhothai">
+        <h1 class="section-title">จังหวัดสุโขทัย</h1>
+        
+        <div class="province-header">
+            <img src="https://cms.dmpcdn.com/travel/2021/06/16/d0ddb640-ce62-11eb-928f-f9e361599f71_original.jpg" alt="สุโขทัย" class="province-img">
+            <div class="province-info">
+                <h2>รุ่งอรุณแห่งความสุข อาณาจักรไทยแรกเริ่ม</h2>
+                <p>เมืองมรดกโลกที่เคยเป็นราชธานีแห่งแรกของไทย มีอุทยานประวัติศาสตร์สุโขทัยที่สมบูรณ์ที่สุดแห่งหนึ่ง</p>
+            </div>
+        </div>
+        
+        <h2 class="section-title" style="font-size: 1.8rem;">สถานที่ท่องเที่ยวเชิงประวัติศาสตร์</h2>
+        <div class="attractions-grid">
+            <div class="attraction-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU8FJ-udHxRSJo09St67uf8y0Y4RGbiDmUiA&s" alt="วัดมหาธาตุ" class="attraction-img">
+                <div class="attraction-content">
+                    <h3>วัดมหาธาตุ</h3>
+                    <p>วัดสำคัญที่สุดในอุทยานประวัติศาสตร์สุโขทัย มีเจดีย์ประธานทรงพุ่มข้าวบิณฑ์แบบสุโขทัยแท้ สร้างในสมัยพ่อขุนศรีอินทราทิตย์</p>
+                </div>
+            </div>
+            
+            <div class="attraction-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShz7UboHT3LQIL6HxTL3p7Dz2F_-ZgLrJq7A&s" alt="วัดศรีชุม" class="attraction-img">
+                <div class="attraction-content">
+                    <h3>วัดศรีชุม</h3>
+                    <p>วัดที่มีพระพุทธรูปปางมารวิชัยขนาดใหญ่ชื่อ "พระอจนะ" อยู่ในวิหารที่ไม่มีหน้าต่าง สูง 11.30 เมตร วัดนี้สร้างในสมัยพระมหาธรรมราชาที่ 1</p>
+                </div>
+            </div>
+            
+            <div class="attraction-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQM6h81N_jtk9Z97jnZ4sQTvPHdhTCtfrE5Ng&s" alt="วัดสระศรี" class="attraction-img">
+                <div class="attraction-content">
+                    <h3>วัดสระศรี</h3>
+                    <p>วัดกลางน้ำบนเกาะในตระพังทอง ด้านหน้าวัดมีพระพุทธรูปปูนปั้นปางลีลาที่สวยงาม เป็นวัดที่สำคัญในอุทยานประวัติศาสตร์สุโขทัย</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="services-container">
+            <div class="service-card">
+                <h3><i class="fas fa-utensils"></i> ที่กินใกล้สถานที่ท่องเที่ยว</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ร้านอาหารสุโขทัยยิ้ม</strong> - อาหารพื้นบ้านใกล้วัดมหาธาตุ มีขนมจีนสุโขทัยชื่อดัง</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ก๋วยเตี๋ยวสุโขทัยโบราณ</strong> - ก๋วยเตี๋ยวสูตรดั้งเดิมใกล้วัดศรีชุม ราคา 40-60 บาท</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3><i class="fas fa-shopping-bag"></i> ที่ช้อปปิ้งใกล้สถานที่ท่องเที่ยว</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ตลาดธานี</strong> - ของฝากพื้นเมืองเช่น ผลไม้แห้ง อาหารแปรรูป ใกล้วัดสระศรี</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ศูนย์ศิลปหัตถกรรมสุโขทัย</strong> - เครื่องปั้นดินเผาสุโขทัย งานหัตถกรรม ใกล้วัดมหาธาตุ</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3><i class="fas fa-hotel"></i> ที่พักใกล้สถานที่ท่องเที่ยว</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>รีสอร์ทในอุทยานประวัติศาสตร์</strong> - บรรยากาศโบราณสถานใกล้วัดมหาธาตุ ราคา 800-2,000 บาท</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>โฮมสเตย์ศรีสัชนาลัย</strong> - ที่พักแบบพื้นบ้านใกล้วัดศรีชุม ราคา 400-800 บาท</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- จังหวัดเชียงใหม่ -->
+    <section class="province-section container" id="chiangmai">
+        <h1 class="section-title">จังหวัดเชียงใหม่</h1>
+        
+        <div class="province-header">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkw2lmHIW3KklahXoaPcfwPwkbgzZg0WsfOA&s" alt="เชียงใหม่" class="province-img">
+            <div class="province-info">
+                <h2>นครประวัติศาสตร์ล้านนา วัฒนธรรมอันงดงาม</h2>
+                <p>เมืองเก่าที่มีประวัติศาสตร์ยาวนานกว่า 700 ปี เป็นศูนย์กลางวัฒนธรรมล้านนา มีวัดวาอารามและประเพณีอันงดงาม</p>
+            </div>
+        </div>
+        
+        <h2 class="section-title" style="font-size: 1.8rem;">สถานที่ท่องเที่ยวเชิงประวัติศาสตร์</h2>
+        <div class="attractions-grid">
+            <div class="attraction-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0bq-100eSIaEAHmj8hDcljpCOMmfL6p7e9A&s" alt="วัดพระธาตุดอยสุเทพ" class="attraction-img">
+                <div class="attraction-content">
+                    <h3>วัดพระธาตุดอยสุเทพ</h3>
+                    <p>วัดคู่บ้านคู่เมืองเชียงใหม่ สร้างขึ้นในปี พ.ศ. 1929 ตั้งอยู่บนดอยสุเทพสูง 1,053 เมตรจากระดับน้ำทะเล บรรจุพระบรมสารีริกธาตุ</p>
+                </div>
+            </div>
+            
+            <div class="attraction-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2-_chYXMz_ikZ6plcf5fw0K0VUei4Tdm6ww&s" alt="วัดพระสิงห์" class="attraction-img">
+                <div class="attraction-content">
+                    <h3>วัดพระสิงห์</h3>
+                    <p>วัดสำคัญในตัวเมืองเชียงใหม่ สร้างในปี พ.ศ. 1888 เป็นที่ประดิษฐานพระพุทธสิหิงค์ พระพุทธรูปศักดิ์สิทธิ์คู่บ้านคู่เมืองเชียงใหม่</p>
+                </div>
+            </div>
+            
+            <div class="attraction-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0t0Vrm2FpZ02j8OWWNZy_BV6_diF2bcmhJg&s" alt="วัดเจดีย์หลวง" class="attraction-img">
+                <div class="attraction-content">
+                    <h3>วัดเจดีย์หลวง</h3>
+                    <p>วัดที่มีเจดีย์ใหญ่ที่สุดในล้านนา สร้างในรัชสมัยพญาแสนเมืองมา เมื่อปี พ.ศ. 1934 เจดีย์เดิมสูง 82 เมตร ฐานกว้าง 54 เมตร</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="services-container">
+            <div class="service-card">
+                <h3><i class="fas fa-utensils"></i> ที่กินใกล้สถานที่ท่องเที่ยว</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ร้านอาหารล้านนาบริเวณวัดพระสิงห์</strong> - อาหารเหนือแท้ เช่น แกงฮังเล น้ำพริกอ่อง</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ก๋วยเตี๋ยวคะน้านักวัดเจดีย์หลวง</strong> - ก๋วยเตี๋ยวรสชาติเด็ด เปิด 07:00-15:00 น.</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3><i class="fas fa-shopping-bag"></i> ที่ช้อปปิ้งใกล้สถานที่ท่องเที่ยว</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ตลาดวโรรส</strong> - ตลาดสดเก่าแก่ใกล้วัดพระสิงห์ ผลไม้สด อาหารพื้นเมือง</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ถนนวัวลาย</strong> - ร้านหัตถกรรมพื้นบ้าน งานฝีมือ ใกล้วัดเจดีย์หลวง</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3><i class="fas fa-hotel"></i> ที่พักใกล้สถานที่ท่องเที่ยว</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>โรงแรมในเมืองเก่าเชียงใหม่</strong> - บรรยากาศเมืองประวัติศาสตร์ ราคา 1,000-3,000 บาท</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>โฮมสเตย์บริเวณดอยสุเทพ</strong> - ใกล้ธรรมชาติและวัดพระธาตุดอยสุเทพ ราคา 600-1,500 บาท</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- จังหวัดเพชรบุรี -->
+    <section class="province-section container" id="phetchaburi">
+        <h1 class="section-title">จังหวัดเพชรบุรี</h1>
+        
+        <div class="province-header">
+            <img src="https://cms.dmpcdn.com/travel/2021/05/10/6f62aa50-b171-11eb-a73b-c395e0dfc07b_original.jpg" alt="เพชรบุรี" class="province-img">
+            <div class="province-info">
+                <h2>เมืองแห่งศิลปะและประวัติศาสตร์ แผ่นดินแห่งวังเก่า</h2>
+                <p>จังหวัดที่มีประวัติศาสตร์ยาวนานตั้งแต่สมัยทวารวดี มีพระราชวังและวัดเก่าแก่มากมาย รวมถึงศิลปะการก่อสร้างที่ผสมผสาน</p>
+            </div>
+        </div>
+        
+        <h2 class="section-title" style="font-size: 1.8rem;">สถานที่ท่องเที่ยวเชิงประวัติศาสตร์</h2>
+        <div class="attractions-grid">
+            <div class="attraction-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrLBMVWlYTsd-D3IsInXGvr2_vaTaQPbwoyw&s" alt="พระนครคีรี" class="attraction-img">
+                <div class="attraction-content">
+                    <h3>พระนครคีรี (เขาวัง)</h3>
+                    <p>พระราชวังบนเขาสูง สร้างในสมัยรัชกาลที่ 4 ประกอบด้วยวัด พระที่นั่ง และอาคารต่างๆ สไตล์ตะวันตกผสมไทย ตั้งอยู่บนเขาสูง 92 เมตร</p>
+                </div>
+            </div>
+            
+            <div class="attraction-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_lHaTJ5rIsuIva5KjgsxXuq8igtIWDs6dPA&s" alt="วัดมหาธาตุวรวิหาร" class="attraction-img">
+                <div class="attraction-content">
+                    <h3>วัดมหาธาตุวรวิหาร</h3>
+                    <p>วัดเก่าแก่คู่เมืองเพชรบุรี สร้างสมัยอยุธยา มีพระปรางค์ 5 ยอด และพระพุทธรูปสำคัญ วัดนี้เป็นพระอารามหลวงชั้นตรี ชนิดวรวิหาร</p>
+                </div>
+            </div>
+            
+            <div class="attraction-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdc14cUweUy_f3S_Miw10cpfN5YpdkR_MknA&s" alt="พระรามราชนิเวศน์" class="attraction-img">
+                <div class="attraction-content">
+                    <h3>พระรามราชนิเวศน์ (วังบ้านปืน)</h3>
+                    <p>พระราชวังฤดูร้อนสมัยรัชกาลที่ 5 สร้างด้วยสถาปัตยกรรมแบบยุโรป ตั้งอยู่ริมแม่น้ำเพชรบุรี ออกแบบโดยสถาปนิกชาวเยอรมัน</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="services-container">
+            <div class="service-card">
+                <h3><i class="fas fa-utensils"></i> ที่กินใกล้สถานที่ท่องเที่ยว</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ร้านอาหารวังเพชร</strong> - อาหารไทยใกล้วัดมหาธาตุ มีขนมหวานเพชรบุรีชื่อดัง</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ก๋วยเตี๋ยวหมูสะเต๊ะเขาวัง</strong> - อาหารพื้นเมืองใกล้พระนครคีรี ราคา 40-70 บาท</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3><i class="fas fa-shopping-bag"></i> ที่ช้อปปิ้งใกล้สถานที่ท่องเที่ยว</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ตลาดเก่าเพชรบุรี</strong> - ของฝากพื้นเมืองเช่น ขนมหวานเพชรบุรี ปลาเค็ม ใกล้วัดมหาธาตุ</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ศูนย์โอทอปเพชรบุรี</strong> - สินค้าท้องถิ่น ผลิตภัณฑ์ชุมชน ใกล้พระรามราชนิเวศน์</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3><i class="fas fa-hotel"></i> ที่พักใกล้สถานที่ท่องเที่ยว</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>โรงแรมใกล้เขาวัง</strong> - สะดวกเยี่ยมชมพระนครคีรี ราคา 800-2,000 บาท</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>รีสอร์ทริมแม่น้ำเพชร</strong> - บรรยากาศดีใกล้พระรามราชนิเวศน์ ราคา 1,200-3,000 บาท</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="province-section container" id="contact">
+        <h1 class="section-title">ติดต่อผู้จัดทำ</h1>
+        
+        <div class="province-header">
+            <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="ผู้จัดทำ" class="province-img">
+            <div class="province-info">
+                <h2>นายทรงศักดิ์ พึ่งอุดม</h2>
+                <p>ผู้รวบรวมข้อมูลและพัฒนาเว็บไซต์แนะนำสถานที่ท่องเที่ยวเชิงประวัติศาสตร์ในประเทศไทย</p>
+                <p>มีเป้าหมายเพื่อส่งเสริมการท่องเที่ยวเชิงประวัติศาสตร์และวัฒนธรรมของไทยให้เป็นที่รู้จักมากขึ้น</p>
+            </div>
+        </div>
+        
+        <div class="services-container">
+            <div class="service-card">
+                <h3><i class="fas fa-info-circle"></i> ข้อมูลการติดต่อ</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-user"></i> <strong>ชื่อ:</strong> นายทรงศักดิ์ พึ่งอุดม</li>
+                    <li><i class="fas fa-envelope"></i> <strong>อีเมล:</strong> songsak.pu@example.com</li>
+                    <li><i class="fas fa-phone"></i> <strong>โทรศัพท์:</strong> 081-234-5678</li>
+                    <li><i class="fas fa-map-marker-alt"></i> <strong>ที่อยู่:</strong> กรุงเทพมหานคร, ประเทศไทย</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3><i class="fas fa-lightbulb"></i> เกี่ยวกับโครงการ</h3>
+                <ul class="service-list">
+                    <li><i class="fas fa-calendar-alt"></i> <strong>ปีที่พัฒนา:</strong> 2568</li>
+                    <li><i class="fas fa-university"></i> <strong>วัตถุประสงค์:</strong> เพื่อการศึกษาด้านการท่องเที่ยวเชิงประวัติศาสตร์</li>
+                    <li><i class="fas fa-globe-asia"></i> <strong>ขอบเขต:</strong> 5 จังหวัดในประเทศไทย</li>
+                    <li><i class="fas fa-tasks"></i> <strong>จำนวนสถานที่:</strong> 15 สถานที่ท่องเที่ยวเชิงประวัติศาสตร์</li>
+                </ul>
+            </div>
+            
+           
+        
+        <div class="service-card" style="margin-top: 2rem;">
+            <h3><i class="fas fa-comment-alt"></i> แสดงความคิดเห็นหรือสอบถามข้อมูล</h3>
+            <form id="contactForm" style="margin-top: 1rem;">
+                <div style="margin-bottom: 1rem;">
+                    <label for="name" style="display: block; margin-bottom: 5px; font-weight: bold;">ชื่อ</label>
+                    <input type="text" id="name" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label for="email" style="display: block; margin-bottom: 5px; font-weight: bold;">อีเมล</label>
+                    <input type="email" id="email" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label for="message" style="display: block; margin-bottom: 5px; font-weight: bold;">ข้อความ</label>
+                    <textarea id="message" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+                </div>
+                <button type="submit" style="background-color: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+                    <i class="fas fa-paper-plane"></i> ส่งข้อความ
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>เที่ยวเชิงประวัติศาสตร์ไทย</h3>
+                    <p>เว็บไซต์แนะนำสถานที่ท่องเที่ยวเชิงประวัติศาสตร์ในประเทศไทย โดยรวบรวมข้อมูลจาก 5 จังหวัดสำคัญ</p>
+                    <p>เพื่อส่งเสริมการท่องเที่ยวเชิงวัฒนธรรมและประวัติศาสตร์ของไทย</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>จังหวัดในเว็บไซต์</h3>
+                    <ul class="service-list">
+                        <li><i class="fas fa-map-marker-alt"></i> จังหวัดราชบุรี</li>
+                        <li><i class="fas fa-map-marker-alt"></i> จังหวัดพระนครศรีอยุธยา</li>
+                        <li><i class="fas fa-map-marker-alt"></i> จังหวัดสุโขทัย</li>
+                        <li><i class="fas fa-map-marker-alt"></i> จังหวัดเชียงใหม่</li>
+                        <li><i class="fas fa-map-marker-alt"></i> จังหวัดเพชรบุรี</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>ติดต่อผู้จัดทำ</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-user"></i> นายทรงศักดิ์ พึ่งอุดม</p>
+                        <p><i class="fas fa-envelope"></i> songsak.pu@example.com</p>
+                        <p><i class="fas fa-phone"></i> 081-234-5678</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2568 เที่ยวเชิงประวัติศาสตร์ไทย - โดย นายทรงศักดิ์ พึ่งอุดม. สงวนลิขสิทธิ์.</p>
+                <p>เว็บไซต์นี้สร้างขึ้นเพื่อการศึกษาเท่านั้น</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const provinceSections = document.querySelectorAll('.province-section');
+            const heroSection = document.getElementById('home');
+            const navMenu = document.getElementById('navMenu');
+            const menuToggle = document.getElementById('menuToggle');
+            
+            // Function to show selected section
+            function showSection(sectionId) {
+                // Hide all province sections
+                provinceSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Hide hero section if not home
+                if (sectionId !== 'home') {
+                    heroSection.style.display = 'none';
+                } else {
+                    heroSection.style.display = 'block';
+                }
+                
+                // Show selected section
+                if (sectionId !== 'home') {
+                    const targetSection = document.getElementById(sectionId);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                    }
+                }
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-target') === sectionId) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Close mobile menu if open
+                if (window.innerWidth <= 768) {
+                    navMenu.classList.remove('active');
+                }
+            }
+            
+            // Add click event to nav links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetSection = this.getAttribute('data-target');
+                    showSection(targetSection);
+                    
+                    // Scroll to top of page
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            
+            // Menu toggle for mobile
+            menuToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Show home section by default
+            showSection('home');
+            
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('ขอบคุณสำหรับข้อความ! เราจะติดต่อกลับไปหาคุณเร็วๆนี้');
+                    contactForm.reset();
+                });
+            }
+            
+            // Close menu when clicking outside on mobile
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    if (!navMenu.contains(e.target) && !menuToggle.contains(e.target) && navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
